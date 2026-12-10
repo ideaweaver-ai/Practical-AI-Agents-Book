@@ -49,6 +49,7 @@ load_dotenv(_ROOT / ".env")
 # Single model for planner + executor + responder (override with env if needed).
 PLANNER_MODEL = os.getenv("TRIAGE_PLANNER_MODEL", "gpt-6-luna")
 WORKER_MODEL = os.getenv("TRIAGE_WORKER_MODEL", "gpt-6-luna")
+RECURSION_LIMIT = int(os.getenv("TRIAGE_RECURSION_LIMIT", "40"))
 
 
 def _as_text(content) -> str:
@@ -251,7 +252,7 @@ def run_agent(agent, task: str, callbacks=None, full: bool = False):
     """Run one triage question. Returns the answer string, or full state if full=True."""
     result = agent.invoke(
         {"task": task, "past_steps": []},
-        config={"callbacks": callbacks or [], "recursion_limit": 40},
+        config={"callbacks": callbacks or [], "recursion_limit": RECURSION_LIMIT},
     )
     return result if full else result["response"]
 

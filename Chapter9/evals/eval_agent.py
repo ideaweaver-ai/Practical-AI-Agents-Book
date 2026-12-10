@@ -115,7 +115,11 @@ def run_metadata(kubectl_context: str) -> dict:
         "Recursion limit": RECURSION_LIMIT,
         "Namespace": DEFAULT_NAMESPACE,
         "kubectl context": kubectl_context,
-        "Params file": str(PARAMS_PATH.relative_to(ROOT)),
+        "Params file": (
+            str(PARAMS_PATH.relative_to(ROOT))
+            if PARAMS_PATH.is_relative_to(ROOT)
+            else str(PARAMS_PATH)
+        ),
         "Goldens file": str(GOLDENS_PATH.relative_to(ROOT)),
         "Prompts": "hardcoded (agent.py)",
     }
