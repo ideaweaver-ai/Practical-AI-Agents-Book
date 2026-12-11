@@ -1,0 +1,40 @@
+# Namespace-scoped read-only identity for the Chapter 11 RBAC exercise.
+# Apply only against the disposable Kind lab (context kind-kind).
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: triage-reader
+  namespace: default
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: triage-reader
+  namespace: default
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "services", "events", "endpoints"]
+    verbs: ["get", "list"]
+  - apiGroups: [""]
+    resources: ["pods/log"]
+    verbs: ["get"]
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    verbs: ["get", "list"]
+  - apiGroups: ["discovery.k8s.io"]
+    resources: ["endpointslices"]
+    verbs: ["get", "list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: triage-reader
+  namespace: default
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: triage-reader
+subjects:
+  - kind: ServiceAccount
+    name: triage-reader
+    namespace: default
