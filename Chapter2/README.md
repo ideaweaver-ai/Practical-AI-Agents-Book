@@ -12,7 +12,6 @@ live OpenAI Responses API mode.
 | `agent.py` | Bounded agent loop and OpenAI adapter |
 | `demo.py` | Offline fixture or live model CLI |
 | `test_agent.py` | Dispatch, validation, and stopping-condition tests |
-| `requirements.txt` | Live-mode dependency (`openai`) |
 
 ## Setup
 
@@ -49,10 +48,11 @@ Answer: Two notebooks cost $21 with shipping, before tax.
 ## Live model mode
 
 ```bash
+# From the repository root
 python -m pip install -r requirements.txt
 export OPENAI_API_KEY="your-api-key"
 export OPENAI_MODEL="your-supported-model"
-python demo.py --live
+python Chapter2/demo.py --live
 ```
 
 Use `--goal` with `--live` for other questions, for example three pens with

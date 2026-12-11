@@ -1,4 +1,0 @@
-langgraph>=1.0.0
-langchain-openai>=1.4.2
-langchain-core>=1.5.3
-mem0ai

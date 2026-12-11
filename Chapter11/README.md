@@ -11,7 +11,6 @@ guardrails. Chapter 8 is reused as-is; checks live in this folder.
 | `guarded_agent.py` | Inserts checks into the Chapter 8 graph |
 | `test_guards.py` | Deterministic policy tests (simulated secret detector) |
 | `triage-reader.yaml` | Namespace-scoped read-only Kubernetes identity |
-| `requirements.txt` | Chapter 8 deps + Guardrails AI secrets validator |
 
 ## Relation to the Forward Deployed book
 
@@ -31,11 +30,11 @@ This Chapter 11 lab matches the Practical AI Agents chapter design instead:
 
 ```bash
 # From the repository root
-python -m pip install -e Chapter8
-cd Chapter11
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
+python -m pip install -e Chapter8
+cd Chapter11
 ```
 
 Configure `OPENAI_API_KEY` in `Chapter8/.env` or the environment. Confirm the

@@ -10,16 +10,16 @@ assistant can retain and recall user facts across independent invocations.
 | `chatbot_with_memory.py` | LangGraph chatbot + Mem0 search/add in `chat_node` |
 | `mem0_basics.py` | Standalone Mem0 add/search example from §12.4 |
 | `demo.py` | Runs the chapter test scenarios (§12.6–12.8) |
-| `requirements.txt` | Python dependencies |
 
 ## Setup
 
 ```bash
-cd Chapter12
+# From the repository root
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 export OPENAI_API_KEY="your-api-key"
+cd Chapter12
 ```
 
 The open-source Mem0 library uses OpenAI and a local Qdrant store by default.
