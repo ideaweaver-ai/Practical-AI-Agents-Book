@@ -8,10 +8,16 @@ rejected text.
 
 from __future__ import annotations
 
+import logging
+import os
 import re
+import warnings
 from functools import lru_cache
 
 from langchain_core.tools import StructuredTool
+
+# Quiet Guardrails Hub telemetry before any Guard is built.
+os.environ.setdefault("GUARDRAILS_RUN_SYNC", "true")
 
 SAFE_MESSAGE = (
     "Investigation stopped by the safety policy. No diagnosis was released."
@@ -52,8 +58,32 @@ class PolicyBlocked(RuntimeError):
     """Only the checkpoint name is exposed."""
 
 
+def _configure_guardrails_quiet() -> None:
+    """Disable Guardrails remote tracing/metrics that spam the console."""
+    from guardrails.classes.rc import RC
+    from guardrails.settings import settings
+
+    settings.disable_tracing = True
+    settings.rc = RC(enable_metrics=False, use_remote_inferencing=False)
+
+    logging.getLogger("opentelemetry").setLevel(logging.CRITICAL)
+    logging.getLogger("opentelemetry.sdk").setLevel(logging.CRITICAL)
+    logging.getLogger("opentelemetry.exporter").setLevel(logging.CRITICAL)
+    warnings.filterwarnings(
+        "ignore",
+        message="Could not obtain an event loop",
+        module="guardrails.validator_service",
+    )
+    warnings.filterwarnings(
+        "ignore",
+        message="The DetectSecrets validator works best with multiline code snippets",
+        module="guardrails_ai.secrets_present.main",
+    )
+
+
 @lru_cache(maxsize=1)
 def secret_guard():
+    _configure_guardrails_quiet()
     from guardrails import Guard
     from guardrails_ai.secrets_present import SecretsPresent
 

@@ -17,9 +17,11 @@ import os
 import sys
 from pathlib import Path
 
-# This lab disables LangSmith tracing before importing the agent.
+# This lab disables LangSmith / Guardrails remote tracing before imports.
 os.environ["LANGCHAIN_TRACING_V2"] = "false"
 os.environ["LANGSMITH_TRACING"] = "false"
+os.environ.setdefault("GUARDRAILS_RUN_SYNC", "true")
+os.environ.setdefault("OTEL_SDK_DISABLED", "true")
 
 CHAPTER8 = Path(__file__).resolve().parents[1] / "Chapter8"
 sys.path.insert(0, str(CHAPTER8 / "src"))
