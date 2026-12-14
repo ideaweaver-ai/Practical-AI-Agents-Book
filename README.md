@@ -9,6 +9,18 @@ by **Prashant Lakhera**
 
 Companion source code for the book. Each `Chapter*` directory maps to hands-on labs from the manuscript. Work through the chapters in order where dependencies apply (for example, Chapter 8 before Chapters 9 and 11).
 
+## Video overview
+
+<p align="center">
+  <a href="https://youtu.be/oRgh6BWqzUM">
+    <img src="https://img.youtube.com/vi/oRgh6BWqzUM/maxresdefault.jpg" alt="Watch the Practical AI Agents overview on YouTube" width="640" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://youtu.be/oRgh6BWqzUM">▶ Watch on YouTube</a>
+</p>
+
 ## Repository layout
 
 | Directory | Topic |
